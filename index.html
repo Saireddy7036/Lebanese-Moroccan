@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lebanese &amp; Moroccan Street Food | Plot 4, Shoreditch London</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        med: { 50: '#f0fdfa', 100: '#ccfbf1', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e', 800: '#115e59', 900: '#073b3a', 950: '#042222' },
+                        spice: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
+                    },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'], display: ['Playfair Display', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .geo-pattern {
+            background-color: #073b3a;
+            background-image: radial-gradient(#14b8a6 0.75px, transparent 0.75px), radial-gradient(#f59e0b 0.75px, #073b3a 0.75px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Top Utility Strip -->
+    <div class="bg-med-950 text-stone-200 text-xs py-2.5 px-4 border-b border-med-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1">
+                <span class="inline-flex items-center font-semibold text-emerald-300"><i class="fa-solid fa-certificate mr-1.5"></i>100% Halal</span>
+                <span class="hidden md:inline text-med-800">|</span>
+                <span><i class="fa-solid fa-clock text-spice-400 mr-1.5"></i>Open Mon–Sun: 8:00 AM – 9:00 PM</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                <a href="tel:07480884757" class="hover:text-spice-400 transition font-medium"><i class="fa-solid fa-phone text-spice-400 mr-1"></i>07480884757</a>
+                <span class="text-med-800">|</span>
+                <a href="contact.html" class="hover:text-spice-400 transition font-medium"><i class="fa-solid fa-location-dot text-spice-400 mr-1"></i>Plot 4, Sclater St Market, E1 6GY</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center space-x-3">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-med-700 to-med-900 text-spice-400 flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-utensils text-lg sm:text-xl"></i>
+                </div>
+                <div>
+                    <div class="font-display font-black text-base sm:text-xl text-med-950 leading-tight">Lebanese &amp; Moroccan</div>
+                    <div class="text-[11px] font-bold uppercase tracking-widest text-spice-600">Street Food • Plot 4</div>
+                </div>
+            </a>
+
+            <nav aria-label="Primary Navigation" class="flex items-center space-x-2 sm:space-x-6 text-xs sm:text-sm font-bold text-stone-700 overflow-x-auto">
+                <a href="index.html" aria-current="page" class="text-med-700 border-b-2 border-med-700 py-1 whitespace-nowrap">Home</a>
+                <a href="wraps.html" class="hover:text-med-700 py-1 transition whitespace-nowrap">Wraps</a>
+                <a href="boxes.html" class="hover:text-med-700 py-1 transition whitespace-nowrap">Boxes</a>
+                <a href="extras.html" class="hover:text-med-700 py-1 transition whitespace-nowrap">Extras &amp; Drinks</a>
+                <a href="contact.html" class="hover:text-med-700 py-1 transition whitespace-nowrap">Location &amp; Map</a>
+            </nav>
+
+            <button type="button" onclick="toggleCart()" class="relative inline-flex items-center gap-2 bg-med-800 hover:bg-med-900 text-white font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer text-xs sm:text-sm shrink-0">
+                <i class="fa-solid fa-bag-shopping text-spice-400"></i>
+                <span class="hidden sm:inline">Order Bag</span>
+                <span id="headerCartCount" class="bg-spice-400 text-med-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                <span id="headerCartTotal" class="hidden md:inline text-spice-300 font-extrabold">£0.00</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="geo-pattern text-white py-12 sm:py-16 lg:py-20 border-b-4 border-spice-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-white/10 border border-spice-400/40 text-spice-300 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4">
+                    <span class="bg-emerald-500 text-white px-2 py-0.5 rounded-full text-[10px]">HALAL</span>
+                    <span>Sclater Street Market • Shoreditch, London</span>
+                </div>
+                <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                    Lebanese &amp; Moroccan <span class="text-spice-400 italic block sm:inline">Street Food</span>
+                </h1>
+                <p class="mt-4 text-stone-200 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Freshly prepared wraps with crisp salad and homemade sauces, alongside meal boxes served with your choice of rice or couscous.
+                </p>
+                <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                    <a href="wraps.html" class="bg-spice-400 hover:bg-spice-500 text-med-950 font-extrabold px-6 py-3 rounded-xl shadow-lg transition text-sm">
+                        Browse Wraps
+                    </a>
+                    <a href="boxes.html" class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-xl border border-white/25 transition text-sm">
+                        Browse Boxes
+                    </a>
+                    <a href="contact.html" class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-xl border border-white/25 transition text-sm">
+                        Location &amp; Map
+                    </a>
+                </div>
+            </div>
+
+            <!-- Dedicated Pages Directory -->
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <a href="wraps.html" class="bg-med-950/90 hover:bg-med-900 border border-med-700 rounded-2xl p-5 transition group">
+                    <span class="text-xs font-bold uppercase text-spice-400">From £5.00</span>
+                    <h2 class="font-display text-2xl font-black text-white mt-1 group-hover:text-spice-300">Wraps &rarr;</h2>
+                    <p class="text-xs text-stone-300 mt-1">Chicken shish, Shawarma, Lamb kofta, Halloumi &amp; Mix wraps.</p>
+                </a>
+                <a href="boxes.html" class="bg-med-950/90 hover:bg-med-900 border border-med-700 rounded-2xl p-5 transition group">
+                    <span class="text-xs font-bold uppercase text-spice-400">From £6.50</span>
+                    <h2 class="font-display text-2xl font-black text-white mt-1 group-hover:text-spice-300">Boxes &rarr;</h2>
+                    <p class="text-xs text-stone-300 mt-1">Choice of rice or couscous, fresh salad &amp; homemade sauces.</p>
+                </a>
+                <a href="extras.html" class="bg-med-950/90 hover:bg-med-900 border border-med-700 rounded-2xl p-5 transition group">
+                    <span class="text-xs font-bold uppercase text-spice-400">£1.00 Each</span>
+                    <h2 class="font-display text-2xl font-black text-white mt-1 group-hover:text-spice-300">Extras &amp; Drinks &rarr;</h2>
+                    <p class="text-xs text-stone-300 mt-1">Extras Halloumi, Coca-Cola, Fanta &amp; Sprite.</p>
+                </a>
+                <a href="contact.html" class="bg-med-950/90 hover:bg-med-900 border border-med-700 rounded-2xl p-5 transition group">
+                    <span class="text-xs font-bold uppercase text-emerald-400">Open Daily 8AM–9PM</span>
+                    <h2 class="font-display text-2xl font-black text-white mt-1 group-hover:text-spice-300">Plot 4 Map &rarr;</h2>
+                    <p class="text-xs text-stone-300 mt-1">2–10 Bethnal Green Road, Shoreditch, London, E1 6GY.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-black text-med-950">Wraps</h2>
+                    <p class="text-xs text-stone-600">Served with fresh salad and homemade sauces</p>
+                </div>
+                <a href="wraps.html" class="text-xs sm:text-sm font-bold text-med-700 hover:underline">All Wraps &rarr;</a>
+            </div>
+            <div id="wrapsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-black text-med-950">Boxes</h2>
+                    <p class="text-xs text-stone-600">Served with your choice of rice or couscous, fresh salad and homemade sauces</p>
+                </div>
+                <a href="boxes.html" class="text-xs sm:text-sm font-bold text-med-700 hover:underline">All Boxes &rarr;</a>
+            </div>
+            <div id="boxesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-med-950 text-stone-300 py-8 px-4 border-t-4 border-spice-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div>
+                <p class="font-bold text-white text-sm">Lebanese &amp; Moroccan Street Food — Plot 4</p>
+                <p class="text-stone-400 mt-0.5">Plot 4, Sclater Street Market, 2–10 Bethnal Green Road, Shoreditch, London, E1 6GY • Mon–Sun 8:00 AM – 9:00 PM</p>
+            </div>
+            <div class="text-stone-400">
+                Tel: <a href="tel:07480884757" class="text-spice-400 hover:underline">07480884757</a> • Email: <a href="mailto:l.mstreetfood4@gmail.com" class="text-spice-400 hover:underline">l.mstreetfood4@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Bag Drawer & Pickup Request Modal -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Order Bag">
+        <div onclick="toggleCart()" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-8">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col">
+                <div class="bg-med-900 text-white p-5 flex items-center justify-between">
+                    <h3 class="font-bold text-lg"><i class="fa-solid fa-bag-shopping text-spice-400 mr-2"></i>Your Order Bag</h3>
+                    <button type="button" onclick="toggleCart()" aria-label="Close bag" class="text-stone-300 hover:text-white p-1 cursor-pointer"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+                <div class="p-5 bg-stone-50 border-t border-stone-200 space-y-4">
+                    <div class="flex items-center justify-between text-base font-extrabold text-stone-900">
+                        <span>Total</span>
+                        <span id="cartTotalAmount" class="text-xl text-med-800">£0.00</span>
+                    </div>
+                    <button type="button" id="checkoutOpenBtn" onclick="openOrderModal()" disabled class="w-full bg-med-800 hover:bg-med-900 disabled:bg-stone-300 text-white font-bold py-3.5 rounded-xl transition cursor-pointer text-sm">
+                        Reserve / Pre-Order for Plot 4 Pickup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="orderModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-stone-950/65 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-label="Plot 4 Collection Request">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+            <button type="button" onclick="toggleOrderModal()" aria-label="Close modal" class="absolute top-4 right-4 text-stone-400 hover:text-stone-700 p-1.5 cursor-pointer"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <h3 class="font-display text-2xl font-black text-med-950">Plot 4 Collection Request</h3>
+            <p class="text-xs text-stone-500 mt-1">Sclater Street Market, E1 6GY • Pay at the stall (Mon–Sun, 8:00 AM – 9:00 PM)</p>
+            <form onsubmit="submitOrder(event)" class="mt-4 space-y-3.5">
+                <div>
+                    <label for="customerName" class="block text-xs font-bold text-stone-700 mb-1">Your Name</label>
+                    <input type="text" id="customerName" required placeholder="Tariq Mansour" class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label for="customerPhone" class="block text-xs font-bold text-stone-700 mb-1">Phone Number</label>
+                    <input type="tel" id="customerPhone" required placeholder="07..." class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label for="pickupTime" class="block text-xs font-bold text-stone-700 mb-1">Pickup Time Today</label>
+                    <input type="text" id="pickupTime" required placeholder="e.g. 1:15 PM" class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm">
+                </div>
+                <div class="bg-med-50 border border-med-200 rounded-xl p-3 flex justify-between items-center text-sm font-bold">
+                    <span class="text-med-900">Order Total:</span>
+                    <span id="modalOrderTotal" class="text-med-800 text-lg">£0.00</span>
+                </div>
+                <button type="submit" class="w-full bg-spice-500 hover:bg-spice-600 text-med-950 font-extrabold py-3.5 rounded-xl shadow transition cursor-pointer text-sm">
+                    Confirm Order Request
+                </button>
+            </form>
+            <div id="orderConfirmation" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs space-y-1.5">
+                <p class="font-extrabold text-sm text-emerald-800"><i class="fa-solid fa-circle-check mr-1.5"></i>Order Noted!</p>
+                <p id="confirmationDetails"></p>
+                <p class="text-emerald-700">Need urgent help? Call <strong>07480884757</strong>.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
